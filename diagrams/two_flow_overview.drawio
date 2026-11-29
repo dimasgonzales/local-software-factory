@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T09:42:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="two-flow-overview" name="Two-Flow Work System">
+    <mxGraphModel dx="1600" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="480" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== HEADER ==================== -->
+        <mxCell id="hdr-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=none;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="24" y="20" width="1552" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-title" value="&lt;b&gt;Deterministic Work Workflows&lt;/b&gt; — Two-Flow Overview" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=20;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="48" y="26" width="760" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-sub" value="Outer workflow owns stages &amp; gates   ·   AI executes inside each step   ·   Workflow/merge gates &amp;amp; human checkpoints decide what advances" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="48" y="54" width="840" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Pills -->
+        <mxCell id="leg-f1" value="&lt;b&gt;Flow 1: Discovery&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#1D4ED8;strokeColor=#60A5FA;fontColor=#EFF6FF;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="38" width="132" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-ho" value="&lt;b&gt;Handoff Contract&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#B45309;strokeColor=#FBBF24;fontColor=#FFFBEB;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1294" y="38" width="132" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-f2" value="&lt;b&gt;Flow 2: Ship It&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#047857;strokeColor=#34D399;fontColor=#ECFDF5;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1438" y="38" width="116" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RAW INPUT ==================== -->
+        <mxCell id="node-input" value="&lt;b&gt;Raw Input&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:11px&quot;&gt;Idea, problem,&lt;br/&gt;or question&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="180" width="136" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FLOW 1 CONTAINER ==================== -->
+        <mxCell id="f1-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="200" y="112" width="490" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="f1-title" value="&lt;b&gt;FLOW 1 · DISCOVERY &amp;amp; DESIGN&lt;/b&gt;   &lt;font color=&quot;#3B82F6&quot;&gt;(Research, Architecture, Docs)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11.5;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="218" y="122" width="450" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1-s1" value="&lt;b&gt;1. Frame&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Context &amp;amp;&lt;br/&gt;constraints&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="218" y="182" width="128" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="f1-s2" value="&lt;b&gt;2. Explore / Draft&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Options, spikes,&lt;br/&gt;or design&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="182" width="132" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="f1-s3" value="&lt;b&gt;3. Critique&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Rationalize &amp;amp;&lt;br/&gt;converge&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="546" y="182" width="126" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Terminal Docs Output below Flow 1 -->
+        <mxCell id="node-docs" value="&lt;b&gt;Knowledge / Docs&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Research Memo or ADR (no code needed)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=12;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="456" y="366" width="272" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== HANDOFF CONTRACT ==================== -->
+        <mxCell id="node-handoff" value="&lt;b&gt;Handoff Contract&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#92400E&quot; style=&quot;font-size:11.5px&quot;&gt;&lt;b&gt;Spec Doc + Tight Jira Epic&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#78350F&quot; style=&quot;font-size:10px&quot;&gt;Problem · Contracts &amp;amp; Canaries · ACs&lt;br/&gt;Non-Goals · Baselines &amp;amp; Impact&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.4;fontFamily=Helvetica;fontSize=12.5;fontColor=#78350F;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="736" y="166" width="212" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FLOW 2 CONTAINER ==================== -->
+        <mxCell id="f2-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=1.8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="992" y="112" width="584" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="f2-title" value="&lt;b&gt;FLOW 2 · SHIP IT&lt;/b&gt;   &lt;font color=&quot;#059669&quot;&gt;(Plan → Workflow &amp;amp; Merge Gates → Prod Validation)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11.5;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="122" width="540" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f2-s1" value="&lt;b&gt;2a. Plan the Work&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Child Jira issues &amp;amp;&lt;br/&gt;env-scoped ACs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1012" y="182" width="156" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="f2-s2" value="&lt;b&gt;2b. Implementation Loop&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Draft PRs → CI, Dev Smoke &amp;amp;&lt;br/&gt;Data Check → Audit &amp;amp; PR Review&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1202" y="182" width="174" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="f2-s3" value="&lt;b&gt;2c. Prod Validation&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Merge, deploy, measure&lt;br/&gt;impact → Close Epic&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="182" width="148" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Closed Epic Pill below Flow 2 -->
+        <mxCell id="node-done" value="&lt;b&gt;Closed Epic&lt;/b&gt; — Measured impact verified in prod" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#065F46;strokeColor=none;fontFamily=Helvetica;fontSize=12;fontColor=#ECFDF5;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="376" width="286" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ARROWS ==================== -->
+        <mxCell id="e-in" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-input" target="f1-s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f1-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="f1-s1" target="f1-s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f1-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="f1-s2" target="f1-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f1-ho" value="&lt;b&gt;converged&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10.5;fontColor=#B45309;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="f1-s3" target="node-handoff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f1-docs" value="&lt;b&gt;terminal&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.8;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10.5;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="f1-s3" target="node-docs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ho-f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-handoff" target="f2-s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f2-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="f2-s1" target="f2-s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f2-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="f2-s2" target="f2-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f2-done" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#065F46;strokeWidth=2.2;endArrow=block;endFill=1;" edge="1" parent="1" source="f2-s3" target="node-done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

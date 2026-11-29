@@ -1,0 +1,18 @@
+# OS / Editor
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node / Toolkit
+node_modules/
+.env
+.env.*
+
+# Ephemeral Factory State
+epics/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.factory.lock

@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T13:50:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="harness-flow2b-cycle" name="Flow 2b: PR Execution &amp; Data Validation">
+    <mxGraphModel dx="1560" dy="510" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1560" pageHeight="510" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== HEADER ==================== -->
+        <mxCell id="hdr-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=none;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="24" y="20" width="1512" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-title" value="&lt;b&gt;Flow 2b: PR Execution &amp;amp; Data Validation Loop&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=20;fontColor=#F8FAFC;" vertex="1" parent="1">
+          <mxGeometry x="48" y="26" width="660" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-sub" value="Sequential per-repo DAG order   ·   Per-gate retry caps (CI: 3 · Dev: 3 · Audit: 2×)   ·   Any failure or comment loops back to Builder" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="48" y="54" width="840" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Pills -->
+        <mxCell id="leg-builder" value="&lt;b&gt;Builder (claude)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#1D4ED8;strokeColor=#60A5FA;fontColor=#EFF6FF;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="38" width="118" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-ci" value="&lt;b&gt;CI / Gate&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#047857;strokeColor=#34D399;fontColor=#ECFDF5;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="38" width="88" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-auditor" value="&lt;b&gt;Auditor (codex)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#6D28D9;strokeColor=#A78BFA;fontColor=#F5F3FF;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1256" y="38" width="118" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-human" value="&lt;b&gt;Teammate&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#B45309;strokeColor=#FBBF24;fontColor=#FFFBEB;fontFamily=Helvetica;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1384" y="38" width="94" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 7 HORIZONTAL STATIONS ==================== -->
+        <mxCell id="s1" value="&lt;b&gt;1. Build &amp;amp; Draft PR&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#1D4ED8&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Builder&lt;/b&gt; (claude / omp)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Implement in worktree (locked)&lt;br/&gt;&amp;amp; push Draft PR&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2" value="&lt;b&gt;2. CI Checks&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;GitHub CI&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Unit tests, lint,&lt;br/&gt;typechecks (cap: 3)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3" value="&lt;b&gt;3. Dev Smoke Test&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Runner&lt;/b&gt; (Dev Platform)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Shared dev namespace (DAG)&lt;br/&gt;on Flow 1 ref slice (Airflow/Batch)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="466" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4" value="&lt;b&gt;4. Data Contract Check&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Verifier&lt;/b&gt; (Deterministic)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;Templated contract checks vs.&lt;br/&gt;Spec (+ optional canaries.csv)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="687" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5" value="&lt;b&gt;5. Adversarial Review (2×)&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#6D28D9&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Auditor&lt;/b&gt; (codex + RO data)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;R1: code + baseline/canary SQL&lt;br/&gt;R2: re-run frozen SQL &amp;amp; verify&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="908" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6" value="&lt;b&gt;6. Teammate Review&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#B45309&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Teammate&lt;/b&gt; (Paused)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;All Epic PRs published together;&lt;br/&gt;comments or approves&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1129" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7" value="&lt;b&gt;7. Ready to Merge&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#047857&quot; style=&quot;font-size:11px&quot;&gt;&lt;b&gt;Merge Gate&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#475569&quot; style=&quot;font-size:10.5px&quot;&gt;CI green + 1+ teammate&lt;br/&gt;approval&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=2.2;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="122" width="186" height="96" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FORWARD ARROWS ==================== -->
+        <mxCell id="f12" value="" style="endArrow=classic;strokeColor=#1E293B;strokeWidth=2;html=1;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f23" value="" style="endArrow=classic;strokeColor=#1E293B;strokeWidth=2;html=1;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f34" value="" style="endArrow=classic;strokeColor=#1E293B;strokeWidth=2;html=1;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f45" value="" style="endArrow=classic;strokeColor=#1E293B;strokeWidth=2;html=1;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f56" value="" style="endArrow=classic;strokeColor=#1E293B;strokeWidth=2;html=1;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f67" value="" style="endArrow=classic;strokeColor=#047857;strokeWidth=2.2;html=1;" edge="1" parent="1" source="s6" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DEBUG / FIX LOOP-BACK ARROWS ==================== -->
+        <!-- S2 -> S1: CI red -->
+        <mxCell id="b21" value="CI red → debug &amp;amp; fix" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontFamily=Helvetica;fontSize=10.5;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="338" y="218" as="sourcePoint" />
+            <mxPoint x="165" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="338" y="254" />
+              <mxPoint x="165" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- S3 -> S1: Smoke test failed -->
+        <mxCell id="b31" value="Smoke test failed → read logs &amp;amp; fix" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontFamily=Helvetica;fontSize=10.5;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="559" y="218" as="sourcePoint" />
+            <mxPoint x="140" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="559" y="288" />
+              <mxPoint x="140" y="288" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- S4 -> S1: Data mismatch -->
+        <mxCell id="b41" value="Data mismatch → debug &amp;amp; fix" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontFamily=Helvetica;fontSize=10.5;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="218" as="sourcePoint" />
+            <mxPoint x="115" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="780" y="322" />
+              <mxPoint x="115" y="322" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- S5 -> S1: Auditor inline PR comments -->
+        <mxCell id="b51" value="Auditor inline PR comments → fix &amp;amp; resolve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontFamily=Helvetica;fontSize=10.5;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1001" y="218" as="sourcePoint" />
+            <mxPoint x="90" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1001" y="356" />
+              <mxPoint x="90" y="356" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- S6 -> S1: Teammate PR comments -->
+        <mxCell id="b61" value="Teammate PR comments → fix (fresh mini-cap), re-run CI (+ re-verify &amp;amp; downstream repos if SQL/logic changed)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontFamily=Helvetica;fontSize=10.5;fontColor=#B45309;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1222" y="218" as="sourcePoint" />
+            <mxPoint x="65" y="218" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1222" y="390" />
+              <mxPoint x="65" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== PI DURABLE RAIL ==================== -->
+        <mxCell id="rail-bg" value="&lt;b&gt;PI DURABLE (node:sqlite)&lt;/b&gt;   —   defineTask phases + defineDoc cache   ·   Per-gate retry caps (8-turn ceiling)   ·   One-shot signals, OS lockfile &amp;amp; manual takeover" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="24" y="430" width="1512" height="44" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
