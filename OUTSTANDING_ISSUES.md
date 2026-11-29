@@ -30,8 +30,8 @@ Remaining architectural gaps, operational open items, and high-leverage opportun
 - [ ] **Automatic Jira child issue creation & status sync** *(deferred to v1.5+ in [BUILD_V1.md](./BUILD_V1.md))*
   - v1 keeps 2a local (`plan.json` + `checks/<repo>.yaml`) with manual Jira sync; evaluate automating child issue creation, status transitions (`In Progress` → `In Review` → `Done`), and mid-Epic `gaps` scope sync.
 
-- [ ] **Local-only Auditor drafts vs. GitHub Draft PR comment noise** *(renderer validated; 1-line config choice in [BUILD_V1.md](./BUILD_V1.md) Step 0 Q4)*
-  - Deterministic Markdown **Verification & Audit Summary** renderer (`audit-summary.ts`, with R1 vs. R2 frozen-SQL parity table) is built and tested locally. Only remaining step is choosing the default mode during Setup Step 0 Q4 (local `audit_r1.json` / `audit_r2.json` + single PR summary on publish vs. batched Draft PR comments).
+- [ ] **Local-only Auditor drafts vs. GitHub Draft PR comment noise** *(renderer validated; 1-line config choice in [BUILD_V1.md](./BUILD_V1.md) Step 0 Q3)*
+  - Deterministic Markdown **Verification & Audit Summary** renderer (`audit-summary.ts`, with R1 vs. R2 frozen-SQL parity table) is built and tested locally. Only remaining step is choosing the default mode during Setup Step 0 Q3 (local `audit_r1.json` / `audit_r2.json` + single PR summary on publish vs. batched Draft PR comments).
 
 - [ ] **Parallel Builders for independent repos** *(deferred to v1.5+ in [BUILD_V1.md](./BUILD_V1.md))*
   - v1 runs `plan.repoDag` sequentially (dependency-first / quickest-to-validate-first). Once the sequential multi-repo loop is battle-tested, parallelize independent (sibling) repos by topological level without changing the DAG data model.

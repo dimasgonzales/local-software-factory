@@ -1,6 +1,6 @@
 # Build Guide (v1): Local Software Factory Bootstrap
 
-Self-contained handoff & build specification for setting up **`factory-toolkit/`** on a target machine (with **`claude`** and **`codex`** installed) using everything locked down in this repo and verified in our `@earendil-works/pi-durable@1.7.0` spikes.
+Self-contained handoff & build specification for setting up **`workdesk/`** (`~/source/workdesk`) on a target machine (with **`claude`** and **`codex`** installed) using everything locked down in this repo and verified in our `@earendil-works/pi-durable@1.7.0` spikes.
 
 ---
 
@@ -8,7 +8,7 @@ Self-contained handoff & build specification for setting up **`factory-toolkit/`
 
 > Read [README.md](./README.md), [02_agent_harness_stack.md](./02_agent_harness_stack.md), [03_software_factory_mechanics.md](./03_software_factory_mechanics.md), [contracts/spec_contract.md](./contracts/spec_contract.md), [contracts/step_outcomes.md](./contracts/step_outcomes.md), and [BUILD_V1.md](./BUILD_V1.md).
 >
-> Start with **Setup Step 0 (Machine Discovery & Smoke Tests)** in `BUILD_V1.md`. Inspect my installed CLIs/MCPs without printing secrets, verify the headless flags for `claude` (company SSO OAuth — do NOT pass `--bare`) and `codex`, and ask me the 5 short environment questions before scaffolding `factory-toolkit/`. Follow the v1 scope boundary, implement and verify **Setup Step 1A** before **Setup Step 1B**, and follow all spike-verified `Pi Durable` invariants strictly.
+> Start with **Setup Step 0 (Machine Discovery & Smoke Tests)** in `BUILD_V1.md`. Inspect my installed CLIs/MCPs without printing secrets, verify the headless flags for `claude` (company SSO OAuth — do NOT pass `--bare`) and `codex`, and ask me the 4 short environment questions before scaffolding `~/source/workdesk`. Follow the v1 scope boundary, implement and verify **Setup Step 1A** before **Setup Step 1B**, and follow all spike-verified `Pi Durable` invariants strictly.
 
 ---
 
@@ -16,7 +16,7 @@ Self-contained handoff & build specification for setting up **`factory-toolkit/`
 
 **Build in v1 (Flow 2b Core + Thin Work Adapters):**
 - Local `factory` CLI (`init`, `run`, `resume`, `signal`, `status [--all]`, `cleanup`) backed by `@earendil-works/pi-durable@1.7.0` on Node's built-in `node:sqlite`, with deterministic **Spec Readiness Lint** in `init`, lock-free multi-Epic `status --all`, and deduped pause notifications (`lastNotifiedSignalSeq`).
-- Ephemeral per-Epic workspaces (`epics/<epic-id>/`) with isolated `worktrees/<repo>/`, `state.sqlite`, `.factory.lock`, `spec.md`, optional `canaries.csv`, `plan.json` (with work tiers `full` | `code-only` | `small-fix`), `checks/<repo>.yaml`, `triage/*.json`, and `data_evidence_<repo>.json`.
+- Ephemeral per-Epic workspaces (`~/source/workdesk/epics/<epic-id>/`) with isolated `worktrees/<repo>/`, `state.sqlite`, `.factory.lock`, `spec.md`, optional `canaries.csv`, `plan.json` (with work tiers `full` | `code-only` | `small-fix`), `checks/<repo>.yaml`, `triage/*.json`, and `data_evidence_<repo>.json`.
 - Sequential multi-repo DAG execution (`plan.json` `repoDag`, 1 PR per repo) with per-hop isolation & verification before downstream repos run, plus live RO **2a Planner** (`claude --restricted --json-schema`).
 - Independent per-repo retry budgets (**CI: 3**, **Dev Validation: 3**, **Auditor: 2 rounds**, **8-turn global ceiling**; **fresh mini-cap CI: 2 / Dev: 2** per teammate review cycle) + regression-bouncing rule + human-triaged teammate comments (`triage.json`: `accept` | `reject` | `scope_gap`).
 - **100% deterministic Verifier** (template checks for `spec.md` Data Contracts + optional `canaries.csv` lookup, **`idempotent_rerun`** double-run check, and **`query_plan_guard`** via `SqlExecutor.explain()` — zero LLM).
@@ -43,12 +43,11 @@ Before writing code on the target machine, execute these read-only checks (never
    - Confirm the exact tested `claude` and `codex` invocations in **Section 3B** work on this machine (using local MTPLX if available for zero-cost testing, or your configured work auth).
 3. **Discover available work-environment tooling (read-only):**
    - Check which data/compute CLIs exist (`which dbt airflow aws snow bq psql duckdb trino sqlite3` etc.) and what MCPs are configured in Claude/Codex configs (names only, no credentials).
-4. **Ask the human these 5 targeted questions before scaffolding:**
-   1. **Toolkit & workspace paths:** Where should `factory-toolkit/` and ephemeral `epics/` directories live?
-   2. **Dev compute & dev data sourcing (Runner):** What triggers and monitors a bounded dev slice (e.g., Airflow REST/CLI, AWS Batch, Databricks, local dbt/script), how is the shared per-Epic dev namespace/schema passed, and how are upstream dev inputs populated (read-only prod reads, zero-copy clones, or seeded fixtures)?
-   3. **Read-only Warehouse SQL (Verifier + Auditor):** Which warehouse & read-only CLI/driver should `SqlExecutor` use (e.g., Snowflake `snow`/`snowflake-sdk`, BigQuery `bq`, Athena, Postgres, DuckDB)?
-   4. **PR & Auditor noise preference for v1:** Should Builder push Draft PRs + Auditor post batched Draft PR comments from day 1, or keep Round 1/2 Auditor output local (`audit_r1.json` / `audit_r2.json`) and post a single Verification & Audit Summary when publishing Draft → Ready? (Also confirm any `gh` push/PR restrictions.)
-   5. **Pause notifications:** Terminal exit + macOS `osascript` notification, or also a Slack webhook/self-DM?
+4. **Ask the human these 4 targeted questions before scaffolding `~/source/workdesk` (ephemeral Epic workspaces live at `~/source/workdesk/epics/`):**
+   1. **Dev compute & dev data sourcing (Runner):** What triggers and monitors a bounded dev slice (e.g., Airflow REST/CLI, AWS Batch, Databricks, local dbt/script), how is the shared per-Epic dev namespace/schema passed, and how are upstream dev inputs populated (read-only prod reads, zero-copy clones, or seeded fixtures)?
+   2. **Read-only Warehouse SQL (Verifier + Auditor):** Which warehouse & read-only CLI/driver should `SqlExecutor` use (e.g., Snowflake `snow`/`snowflake-sdk`, BigQuery `bq`, Athena, Postgres, DuckDB)?
+   3. **PR & Auditor noise preference for v1:** Should Builder push Draft PRs + Auditor post batched Draft PR comments from day 1, or keep Round 1/2 Auditor output local (`audit_r1.json` / `audit_r2.json`) and post a single Verification & Audit Summary when publishing Draft → Ready? (Also confirm any `gh` push/PR restrictions.)
+   4. **Pause notifications:** Terminal exit + macOS `osascript` notification, or also a Slack webhook/self-DM?
 
 ---
 
@@ -56,11 +55,11 @@ Before writing code on the target machine, execute these read-only checks (never
 
 ### 3A. Pinned `package.json` (`@earendil-works/pi-durable@1.7.0`)
 
-Create `factory-toolkit/package.json` with `"type": "module"` (Node >= 22.19 runs `.ts` natively or via `tsx`) and **pin exact versions** because `pi-durable` is marked experimental:
+Create `~/source/workdesk/package.json` with `"type": "module"` (Node >= 22.19 runs `.ts` natively or via `tsx`) and **pin exact versions** because `pi-durable` is marked experimental:
 
 ```json
 {
-  "name": "factory-toolkit",
+  "name": "workdesk",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.19.0" },
@@ -171,8 +170,9 @@ import { bool, obj, opt, str } from "@earendil-works/pi-schema";
 ## 4. Target Directory Layout & Operator CLI
 
 ```text
-factory-toolkit/
+~/source/workdesk/
 ├── package.json
+├── epics/                     # Ephemeral per-Epic workspaces (gitignored: <epic-id>/state.sqlite, .factory.lock, worktrees/)
 ├── src/
 │   ├── cli.ts                 # init | run | resume | signal | status [--all] | cleanup
 │   ├── lockfile.ts            # Exclusive .factory.lock (O_EXCL + stale PID reclaim + non-blocking inspectLock)

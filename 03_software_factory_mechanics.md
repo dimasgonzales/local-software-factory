@@ -14,8 +14,8 @@ When an Epic enters Flow 2, the factory runs an autonomous loop across the Epic'
 
 Before any agent touches code, the runner creates a disposable home folder for the Epic. This keeps two things cleanly separated:
 
-- **The shared factory toolkit** — reusable tools, skills, deterministic check templates, and the pinned `@earendil-works/pi-durable` harness that evolve over time.
-- **The ephemeral Epic workspace** — its own `state.sqlite` (via Node's built-in `node:sqlite`), `.factory.lock` (exclusive writer lockfile), artifacts (`spec.md`, optional `canaries.csv`, `plan.md`, `checks/<repo>.yaml`, `data_evidence.json`), and isolated `worktrees/<repo>/` checkouts.
+- **The persistent `workdesk/` project (`~/source/workdesk`)** — reusable tools, skills, deterministic check templates, and the pinned `@earendil-works/pi-durable` harness that evolve over time.
+- **The ephemeral Epic workspace (`~/source/workdesk/epics/<epic-id>/`)** — its own `state.sqlite` (via Node's built-in `node:sqlite`), `.factory.lock` (exclusive writer lockfile), artifacts (`spec.md`, optional `canaries.csv`, `plan.md`, `checks/<repo>.yaml`, `data_evidence.json`), and isolated `worktrees/<repo>/` checkouts.
 
 Because every repo runs in a dedicated git worktree, `main` stays untouched and parallel Epics never collide. When the Epic closes, `git worktree remove` / `prune` cleans everything up.
 
@@ -24,16 +24,16 @@ Because every repo runs in a dedicated git worktree, `main` stays untouched and 
 
 ```mermaid
 flowchart LR
-    subgraph Shared["Shared (Persistent)"]
-        TK["factory-toolkit/\ntools, check templates, Pi Durable"]
+    subgraph Shared["Shared (Persistent: ~/source/workdesk)"]
+        TK["workdesk/\ntools, check templates, Pi Durable"]
     end
 
-    subgraph E1["epic-20261127-123/ (Active)"]
+    subgraph E1["epics/epic-20261127-123/ (Active)"]
         E1S["state.sqlite · .factory.lock · spec.md\ncanaries.csv · plan.md · checks/*.yaml\ndata_evidence.json"]
         E1W["worktrees/\n├── repo-a/\n└── repo-b/"]
     end
 
-    subgraph E2["epic-20261128-124/ (Paused)"]
+    subgraph E2["epics/epic-20261128-124/ (Paused)"]
         E2S["state.sqlite · spec.md · plan.md\nchecks/*.yaml"]
         E2W["worktrees/\n└── repo-a/"]
     end
@@ -284,7 +284,7 @@ Beyond the runner mechanics above, autonomous SDLC loops fail in predictable way
 | Non-idempotent pipelines or O(N²) full scans masked by a 1-day slice | Verifier supports `idempotent_rerun` (runs the bounded dev slice twice and asserts identical `rowCount`, `distinctGrainCount`, and checksum) and `query_plan_guard` (`SqlExecutor.explain()` recording `EXPLAIN` plans, full scans, automatic temp indexes, and nested-loop warnings in `data_evidence.json`). |
 | Stale data evidence after PR edits | Deterministically re-run Runner + Verifier (and downstream dependents) on teammate-requested SQL/pipeline/DAG edits. |
 | Auth / infra flakes or malformed check configs burning retries | Classify auth/VPN/rate-limit/infra flakes and `verifier_check_error` as `blocked` (0 retries burned, park & wake on signal), not `handoff`. |
-| Toolkit drift during multi-day pauses | Pin exact `@earendil-works/pi-durable` version per toolkit and write additive `migrate()` handlers on task version bumps (missing `migrate()` fails safe as `blocked: migration_failed`). |
+| `workdesk` drift during multi-day pauses | Pin exact `@earendil-works/pi-durable` version in `workdesk/package.json` and write additive `migrate()` handlers on task version bumps (missing `migrate()` fails safe as `blocked: migration_failed`). |
 
 </details>
 
